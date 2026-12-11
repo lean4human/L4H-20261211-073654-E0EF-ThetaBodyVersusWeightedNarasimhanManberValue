@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073654-E0EF-ThetaBodyVersusWeightedNarasimhanManberValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\operatorname{TH}(G)$ be the Lovász theta body. In the matrix convention used in the paper, it consists of the vectors $y\\in\\mathbb R^V$ for which there is a real symmetric positive semidefinite matrix $B$ indexed by $\\{\\ast\\}\\sqcup V$ with\n$$\nB_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).\n$$\nDefine the scaled theta body and its support value by\n$$\n\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V,\\qquad\n\\theta_k(G,w)=\\max_{x\\in\\operatorname{TH}_k(G)}\\sum_{i\\in V}w_ix_i.\n$$\nThe weighted Narasimhan–Manber value is\n$$\n\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\},\n$$\nwhere $\\mathbb S^V$ is the space of real symmetric matrices indexed by $V$, and $0\\preceq X\\preceq I$ means that $X$ and $I-X$ are positive semidefinite.\n\nDoes $\\theta_k(G,w)\\le\\vartheta_k(G,w)$ hold for every graph, feasible real parameter, and nonnegative weight vector specified below?",
+          "title": "Does the scaled theta body give a lower bound on the weighted Narasimhan–Manber value?",
+          "value": "This question asks whether the support value of the scaled Lovász theta body gives a lower bound on the weighted Narasimhan–Manber relaxation for every nonnegative vertex weighting."
+        },
+        "zh": {
+          "statement": "设 $\\operatorname{TH}(G)$ 为 Lovász theta 体。按原文的矩阵约定，它由满足以下条件的向量 $y\\in\\mathbb R^V$ 组成。存在一个以 $\\{\\ast\\}\\sqcup V$ 为指标集的实对称半正定矩阵 $B$，使得\n$$\nB_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).\n$$\n定义缩放后的 theta 体及其支撑值\n$$\n\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V,\\qquad\n\\theta_k(G,w)=\\max_{x\\in\\operatorname{TH}_k(G)}\\sum_{i\\in V}w_ix_i.\n$$\n带权 Narasimhan–Manber 参数为\n$$\n\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\ (ij\\in E)\\right\\},\n$$\n其中 $\\mathbb S^V$ 是以 $V$ 为指标集的实对称矩阵空间，$0\\preceq X\\preceq I$ 表示 $X$ 和 $I-X$ 均为半正定矩阵。\n\n对下述所有图、可行的实数参数和非负权重向量，是否都有 $\\theta_k(G,w)\\le\\vartheta_k(G,w)$？",
+          "title": "多重 theta 体的支撑值是否不超过带权 Narasimhan–Manber 参数？",
+          "value": "本题询问缩放后的 Lovász theta 体的支撑值，是否在所有非负顶点权重下都给出带权 Narasimhan–Manber 松弛的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Carli Silva",
+          "Gabriel Coutinho",
+          "Thiago Oliveira",
+          "Levent Tunçel"
+        ],
+        "locator": "Section Seven, Open Questions, item one, first displayed inequality, page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Carli Silva, Coutinho, Oliveira, and Tunçel posed this comparison. They credit Farid Alizadeh for the weighted Narasimhan–Manber parameter.",
+        "revision": "2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
+        "sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2"
+      },
+      "state": "preparing",
+      "target_digest": "ce00d374bb9a377ea4a7c72a6fb912180ac6d68943924cb8d2bc3c0b725f12bf"
+    }
+  }
 }
