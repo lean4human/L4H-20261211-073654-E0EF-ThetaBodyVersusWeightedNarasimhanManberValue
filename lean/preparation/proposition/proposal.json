@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple graph, $k\\in\\mathbb R$ satisfy $0\\le k\\le |V|$, and $w\\in\\mathbb R^V$ satisfy $w_i\\ge0$ for every $i\\in V$. The interval for $k$ is the feasible trace range of a positive semidefinite contraction on $\\mathbb R^V$.",
+      "id": "ambient-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℝ) (w : V → ℝ),\n    0 ≤ k → k ≤ (Fintype.card V : ℝ) → (∀ i : V, 0 ≤ w i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{TH}(G)$ be the Lovász theta body. In the matrix convention used in the paper, it consists of the vectors $y\\in\\mathbb R^V$ for which there is a real symmetric positive semidefinite matrix $B$ indexed by $\\{\\ast\\}\\sqcup V$ with\n$$\nB_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).\n$$",
+      "id": "augmented-theta-body",
+      "lean_fragment": "    ∀ B : Matrix (Option V) (Option V) ℝ,\n      B.PosSemidef →\n      B none none = 1 →\n      (∀ i : V, B none (some i) = B (some i) (some i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).",
+      "id": "theta-body-edge-zeros",
+      "lean_fragment": "      (∀ i j : V, G.Adj i j → B (some i) (some j) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the scaled theta body and its support value by\n$$\n\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V,\\qquad\n\\theta_k(G,w)=\\max_{x\\in\\operatorname{TH}_k(G)}\\sum_{i\\in V}w_ix_i.\n$$",
+      "id": "scaling-and-cube",
+      "lean_fragment": "      (∀ i : V, k * B (some i) (some i) ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted Narasimhan–Manber value is\n$$\n\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\},\n$$\nwhere $\\mathbb S^V$ is the space of real symmetric matrices indexed by $V$, and $0\\preceq X\\preceq I$ means that $X$ and $I-X$ are positive semidefinite.",
+      "id": "right-feasible-matrix",
+      "lean_fragment": "      ∃ X : Matrix V V ℝ,\n        X.PosSemidef ∧ (1 - X).PosSemidef ∧ X.trace = k ∧\n        (∀ i j : V, G.Adj i j → X i j = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\},",
+      "id": "weighted-objectives",
+      "lean_fragment": "        (∑ i : V, w i * (k * B (some i) (some i))) ≤\n          ∑ i : V, ∑ j : V, Real.sqrt (w i) * Real.sqrt (w j) * X i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\theta_k(G,w)\\le\\vartheta_k(G,w)$ hold for every graph, feasible real parameter, and nonnegative weight vector specified below?",
+      "id": "direction-and-attainment",
+      "lean_fragment": "      ∃ X : Matrix V V ℝ,\n        X.PosSemidef ∧ (1 - X).PosSemidef ∧ X.trace = k ∧\n        (∀ i j : V, G.Adj i j → X i j = 0) ∧\n        (∑ i : V, w i * (k * B (some i) (some i))) ≤\n          ∑ i : V, ∑ j : V, Real.sqrt (w i) * Real.sqrt (w j) * X i j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the comparison using a feasible augmented matrix for each point of the scaled theta body and a feasible matrix attaining at least the same weighted value. This registration supplies the proposition for proof or disproof.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira, and Levent Tunçel ask this question in the first part of the first open question in Section Seven. They credit Farid Alizadeh for the weighted parameter.",
+      "motivation": "The comparison asks whether the support value of the scaled Lovász theta body is a lower bound on the weighted Narasimhan–Manber relaxation for all finite simple graphs, feasible real trace parameters, and nonnegative vertex weights.",
+      "statement": "Let $\\operatorname{TH}(G)$ be the Lovász theta body. In the matrix convention used in the paper, it consists of the vectors $y\\in\\mathbb R^V$ for which there is a real symmetric positive semidefinite matrix $B$ indexed by $\\{\\ast\\}\\sqcup V$ with\n$$\nB_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).\n$$\nDefine the scaled theta body and its support value by\n$$\n\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V,\\qquad\n\\theta_k(G,w)=\\max_{x\\in\\operatorname{TH}_k(G)}\\sum_{i\\in V}w_ix_i.\n$$\nThe weighted Narasimhan–Manber value is\n$$\n\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ for }ij\\in E\\right\\},\n$$\nwhere $\\mathbb S^V$ is the space of real symmetric matrices indexed by $V$, and $0\\preceq X\\preceq I$ means that $X$ and $I-X$ are positive semidefinite.\n\nDoes $\\theta_k(G,w)\\le\\vartheta_k(G,w)$ hold for every graph, feasible real parameter, and nonnegative weight vector specified below?",
+      "title": "Does the scaled theta body give a lower bound on the weighted Narasimhan–Manber value?"
+    },
+    "zh": {
+      "contribution": "本站用两个可行矩阵之间的逐点支配来表述原比较。对给出多重 theta 体可行点的增广矩阵，要求存在带权目标值至少同样大的半正定收缩矩阵。此登记给出可供证明或否证的命题。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 和 Levent Tunçel 在第七节开放问题第一项的首个问句提出本比较，并将带权参数归功于 Farid Alizadeh。",
+      "motivation": "本题询问对任意有限简单图、任意可行实数迹参数和非负顶点权重，多重 Lovász theta 体的支撑值是否都给出带权 Narasimhan–Manber 松弛的下界。",
+      "statement": "设 $\\operatorname{TH}(G)$ 为 Lovász theta 体。按原文的矩阵约定，它由满足以下条件的向量 $y\\in\\mathbb R^V$ 组成。存在一个以 $\\{\\ast\\}\\sqcup V$ 为指标集的实对称半正定矩阵 $B$，使得\n$$\nB_{\\ast\\ast}=1,\\qquad B_{\\ast i}=B_{ii}=y_i\\quad(i\\in V),\\qquad B_{ij}=0\\quad(ij\\in E).\n$$\n定义缩放后的 theta 体及其支撑值\n$$\n\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V,\\qquad\n\\theta_k(G,w)=\\max_{x\\in\\operatorname{TH}_k(G)}\\sum_{i\\in V}w_ix_i.\n$$\n带权 Narasimhan–Manber 参数为\n$$\n\\vartheta_k(G,w)=\n\\max\\left\\{\\sum_{i,j\\in V}\\sqrt{w_i}\\sqrt{w_j}\\,X_{ij}\n\\ \\middle|\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\ (ij\\in E)\\right\\},\n$$\n其中 $\\mathbb S^V$ 是以 $V$ 为指标集的实对称矩阵空间，$0\\preceq X\\preceq I$ 表示 $X$ 和 $I-X$ 均为半正定矩阵。\n\n对下述所有图、可行的实数参数和非负权重向量，是否都有 $\\theta_k(G,w)\\le\\vartheta_k(G,w)$？",
+      "title": "多重 theta 体的支撑值是否不超过带权 Narasimhan–Manber 参数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073654-E0EF-ThetaBodyVersusWeightedNarasimhanManberValue",
+  "review_scope": {
+    "boundary_cases": "The scaled body at zero is the singleton zero and a positive semidefinite matrix with trace zero is zero. At full trace the contraction is the identity. An empty vertex set permits only zero trace and has zero objectives.",
+    "correspondence": {
+      "conclusion": "The support value of the scaled Lovász theta body is asked to be at most the weighted Narasimhan–Manber value at the same graph, trace parameter, and weights.",
+      "correspondence": "The feasible augmented matrices describe exactly the scaled theta body after applying the coordinate cap. A maximum exists in the right-hand semidefinite program, so its maximum dominates the left support value exactly when it dominates each left feasible point.",
+      "definitions": "Section Five defines the weighted Narasimhan–Manber value. Equations Twenty-Five and Twenty-Six and the start of the proof of Theorem Twenty define the scaled theta body and its support value.",
+      "hypotheses": "The graph is finite and simple, the vertex weights are real and nonnegative, and the real parameter ranges over the feasible trace interval for the matrix contraction.",
+      "reviewer": "site-review-lbe3yfCxNuQOB0AhkN_cY-VOoVZcNRoxT55qaVqnz0A",
+      "scope": "This covers the first displayed inequality in item one. The later monotone gauge comparison and the convexity question in item four concern separate assertions.",
+      "source_statement": "The four authors explicitly pose the displayed comparison in the first part of Open Questions item one of their September 2026 preprint, on page seventeen."
+    },
+    "dependencies": "The mathematical correspondence uses the paper's definition of the weighted value, the ordinary theta body matrix characterization, its scaling and coordinate cap, and attainment of a continuous objective on a compact feasible matrix set. The Lean file imports Mathlib.",
+    "domains": "The vertex type is finite with decidable equality for matrix indexing. The graph is simple, the weights are arbitrary componentwise nonnegative reals, and the trace interval retains fractional parameters.",
+    "nonvacuity": "A normalized augmented matrix with a zero vertex block gives the zero feasible theta point. The identity scaled by the trace divided by the number of vertices is feasible on a nonempty graph. A graph with no vertices has the empty matrix witness.",
+    "preparer": "site-publication-2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
+    "reviewer": "site-review-lbe3yfCxNuQOB0AhkN_cY-VOoVZcNRoxT55qaVqnz0A",
+    "source_sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2",
+    "target_digest": "ce00d374bb9a377ea4a7c72a6fb912180ac6d68943924cb8d2bc3c0b725f12bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "Section Seven, Open Questions, item one, first displayed inequality, page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Carli Silva, Coutinho, Oliveira, and Tunçel posed this comparison. They credit Farid Alizadeh for the weighted Narasimhan–Manber parameter.",
+    "revision": "2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
+    "sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2"
+  },
+  "source_digest": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2",
+  "sources": {
+    "README.md": {
+      "sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℝ) (w : V → ℝ),\n    0 ≤ k → k ≤ (Fintype.card V : ℝ) → (∀ i : V, 0 ≤ w i) →\n    ∀ B : Matrix (Option V) (Option V) ℝ,\n      B.PosSemidef →\n      B none none = 1 →\n      (∀ i : V, B none (some i) = B (some i) (some i)) →\n      (∀ i j : V, G.Adj i j → B (some i) (some j) = 0) →\n      (∀ i : V, k * B (some i) (some i) ≤ 1) →\n      ∃ X : Matrix V V ℝ,\n        X.PosSemidef ∧ (1 - X).PosSemidef ∧ X.trace = k ∧\n        (∀ i j : V, G.Adj i j → X i j = 0) ∧\n        (∑ i : V, w i * (k * B (some i) (some i))) ≤\n          ∑ i : V, ∑ j : V, Real.sqrt (w i) * Real.sqrt (w j) * X i j\n",
+    "state": "preparing",
+    "target_digest": "ce00d374bb9a377ea4a7c72a6fb912180ac6d68943924cb8d2bc3c0b725f12bf"
+  },
+  "target_id": "proposition"
+}

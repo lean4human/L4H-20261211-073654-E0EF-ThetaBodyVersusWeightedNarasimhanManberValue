@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fractional trace, zero trace, full trace, and zero weights are retained. On the empty vertex set the range forces zero trace.",
+      "clause": "ambient-domain",
+      "conclusion": "The comparison is required at each graph and each allowed parameter and weight vector, with the same data in both optimization problems.",
+      "definitions": "A finite function type of real weights is the real coordinate space indexed by the vertices. The matrix identity and finite sums use decidable equality on those indices.",
+      "dependencies": "Section Five gives the trace constraint and real-parameter usage. Section Six extends the scaled theta body to nonnegative real parameters.",
+      "hypotheses": "The trace range follows from the diagonal entries of a positive semidefinite contraction being between zero and one. The weights need only be componentwise nonnegative.",
+      "nonvacuity": "On a nonempty vertex set a scalar identity realizes every trace in the stated interval without violating any edge constraint. The empty matrix covers the empty case.",
+      "quantifiers": "The target universally quantifies over the finite vertex type, the simple graph on it, a real trace parameter, and a real weight function.",
+      "scope_and_credit": "The original question asks for the comparison over the entire feasible real range and for arbitrary nonnegative vertex weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The augmented index remains present for an empty vertex set, and the normalization then specifies a one by one matrix with entry one.",
+      "clause": "augmented-theta-body",
+      "conclusion": "Taking the vertex diagonal gives the vector used in the ordinary theta body, subject also to the edge-zero clause that follows.",
+      "definitions": "The extra index is the Option value none and a vertex index is its some value. Positive semidefiniteness over the reals entails symmetry.",
+      "dependencies": "The initial block characterization in the proof of Theorem Twenty gives this definition with the extra index labelled zero.",
+      "hypotheses": "The extra diagonal entry is one. Its entry paired with each vertex equals that vertex's diagonal, precisely the block relation in the ordinary theta body.",
+      "nonvacuity": "The matrix whose only nonzero entry is the augmented diagonal entry satisfies these constraints for every vertex set and realizes the zero vector.",
+      "quantifiers": "The implication applies to every realizing augmented matrix. Each such matrix supplies a vector through its diagonal entries at the vertex indices.",
+      "scope_and_credit": "The block representation is a definition recalled by the four paper authors. Its use here translates the left-hand feasible set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph with no edges the adjacency implications impose no entries. Loops are absent because the graph is simple.",
+      "clause": "theta-body-edge-zeros",
+      "conclusion": "The augmented matrix therefore uses the theta body of the input graph under the paper's graph convention.",
+      "definitions": "The paper's entrywise product with the adjacency matrix vanishes exactly when the entries at graph edges vanish.",
+      "dependencies": "The edge pattern comes from the block characterization recalled at the start of the proof of Theorem Twenty.",
+      "hypotheses": "Graph adjacency is the sole trigger for these zeros. There is no orthogonality constraint on nonedges and no extra entrywise sign hypothesis.",
+      "nonvacuity": "The normalized matrix with zero vertex block satisfies the edge-zero conditions for any simple graph.",
+      "quantifiers": "For every ordered pair of vertices, adjacency requires the corresponding entry of the vertex block of the augmented matrix to vanish.",
+      "scope_and_credit": "The edge constraint preserves the graph convention of the four authors in both optimization problems as stated on page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the scaled point is zero, so there is no division by the parameter and the same cap remains valid.",
+      "clause": "scaling-and-cube",
+      "conclusion": "Each admitted matrix gives a point of the scaled theta body. Conversely every point of that body has such a matrix by the definition of scaling and the block characterization.",
+      "definitions": "The scaled point has coordinates given by the parameter times the corresponding diagonal entries. Its nonnegativity follows from the nonnegative parameter and positive semidefinite diagonal.",
+      "dependencies": "Equation Twenty-Five defines the intersection with the unit cube. Equation Twenty-Six takes the support value of that intersection.",
+      "hypotheses": "The explicit upper bound of one completes the coordinatewise unit cube restriction. The theta body witness is supplied by the preceding matrix clauses.",
+      "nonvacuity": "The ordinary theta point zero stays in the cube under every admissible scaling, so the left feasible set is nonempty.",
+      "quantifiers": "The coordinate cap applies to every vertex after the same real parameter scales the entire diagonal vector.",
+      "scope_and_credit": "The scaling and unit cube clauses use the definition introduced in Section Six for the left-hand body of the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero trace the only positive semidefinite option is zero. At full trace the positive semidefinite residual against the identity has trace zero.",
+      "clause": "right-feasible-matrix",
+      "conclusion": "The witness lies in the feasible region of the weighted Narasimhan–Manber semidefinite program.",
+      "definitions": "The two positive semidefinite conditions encode the two Loewner inequalities against zero and the identity. The trace equals the sum of the diagonal entries.",
+      "dependencies": "Section Five subsection One gives the weighted parameter and its feasible region, and credits Farid Alizadeh for the parameter.",
+      "hypotheses": "The matrix has trace exactly the given parameter and zero entries on adjacent vertex pairs, with no rank or projection requirement.",
+      "nonvacuity": "The scaled identity with the prescribed trace is feasible on nonempty graphs. The empty matrix is feasible when there are no vertices.",
+      "quantifiers": "One real matrix is existentially quantified for each admissible left witness. All the right-hand constraints apply to that same matrix.",
+      "scope_and_credit": "The four authors attribute the weighted parameter to Farid Alizadeh. The proposition uses their statement of his feasible program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight removes its coordinate term on the left and every term containing its index on the right. Empty sums give zero when there are no vertices.",
+      "clause": "weighted-objectives",
+      "conclusion": "The comparison uses the linear support objective on the left and the exact outer-product objective of the weighted matrix relaxation on the right.",
+      "definitions": "The paper uses the outer product of the entrywise square root of the weights. Pairing that matrix with the witness yields the displayed double sum.",
+      "dependencies": "The weighted outer product is defined at the start of Section Five. The left support objective is given by Equation Twenty-Six.",
+      "hypotheses": "Nonnegative weights make the real square roots the intended ones. The left objective uses the weights directly against the scaled vertex diagonal.",
+      "nonvacuity": "Feasible matrices have finite real entries and there are finitely many summands. The objective is continuous in the right-hand matrix for any fixed weights.",
+      "quantifiers": "Both sums evaluate at the same given weight function. The right objective sums over all ordered pairs of vertices, including the diagonal.",
+      "scope_and_credit": "The first open question compares the support objective in Section Six with the weighted objective attributed to Farid Alizadeh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero trace or with identically zero weights both sides are zero. The same holds with no vertices, and at full trace the cube cap gives the required inequality against the identity.",
+      "clause": "direction-and-attainment",
+      "conclusion": "An optimizer yields the pointwise witnesses from the value comparison. Conversely, each pointwise inequality bounds the corresponding left objective by the right maximum, which bounds the left support.",
+      "definitions": "The left support maximum is well-defined on the compact scaled theta body. The right value is the maximum of its weighted objective over the feasible contractions.",
+      "dependencies": "The correspondence uses the exact description of every feasible scaled diagonal and attainment of the right maximum. The ordinary theta body is compact since the normalized positive semidefinite block conditions bound its vertex diagonals and all entries.",
+      "hypotheses": "The right feasible set is closed and bounded in a finite-dimensional real symmetric matrix space, and the trace interval supplies nonemptiness.",
+      "nonvacuity": "The left witnesses include the normalized matrix realizing zero. The continuous right objective attains its maximum on the nonempty compact feasible set.",
+      "quantifiers": "Every admissible augmented matrix must admit at least one feasible right witness. A common right optimizer works for all left witnesses if the value inequality holds.",
+      "scope_and_credit": "The four authors pose this comparison directly. The adjacent gauge comparison and the separately indexed representation convexity question have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c2c0c1e45576ecb49a2271582700f15c2fbb4eb475e51b0e3ae00606d390569",
+  "repository": "lean4human/L4H-20261211-073654-E0EF-ThetaBodyVersusWeightedNarasimhanManberValue",
+  "reviewer_operation": "site-review-lbe3yfCxNuQOB0AhkN_cY-VOoVZcNRoxT55qaVqnz0A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven paired clauses account for the full universal comparison in the first part of Open Questions item one, using the definitions identified in Sections Five and Six. The augmented matrix clauses and scaling recover exactly the left feasible points, while the existential witness belongs to the nonempty compact right-hand feasible set and compares the two objectives in the stated direction. The real feasible interval is dictated by the right-hand trace condition. The subsequent monotone gauge and convexity questions each have a different proposition.",
+  "source_digest": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2",
+  "target_id": "proposition"
+}
