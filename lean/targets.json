@@ -24,6 +24,30 @@
           "value": "本题询问缩放后的 Lovász theta 体的支撑值，是否在所有非负顶点权重下都给出带权 Narasimhan–Manber 松弛的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The scaled body at zero is the singleton zero and a positive semidefinite matrix with trace zero is zero. At full trace the contraction is the identity. An empty vertex set permits only zero trace and has zero objectives.",
+        "correspondence": {
+          "conclusion": "The support value of the scaled Lovász theta body is asked to be at most the weighted Narasimhan–Manber value at the same graph, trace parameter, and weights.",
+          "correspondence": "The feasible augmented matrices describe exactly the scaled theta body after applying the coordinate cap. A maximum exists in the right-hand semidefinite program, so its maximum dominates the left support value exactly when it dominates each left feasible point.",
+          "definitions": "Section Five defines the weighted Narasimhan–Manber value. Equations Twenty-Five and Twenty-Six and the start of the proof of Theorem Twenty define the scaled theta body and its support value.",
+          "hypotheses": "The graph is finite and simple, the vertex weights are real and nonnegative, and the real parameter ranges over the feasible trace interval for the matrix contraction.",
+          "reviewer": "site-review-lbe3yfCxNuQOB0AhkN_cY-VOoVZcNRoxT55qaVqnz0A",
+          "scope": "This covers the first displayed inequality in item one. The later monotone gauge comparison and the convexity question in item four concern separate assertions.",
+          "source_statement": "The four authors explicitly pose the displayed comparison in the first part of Open Questions item one of their September 2026 preprint, on page seventeen."
+        },
+        "dependencies": "The mathematical correspondence uses the paper's definition of the weighted value, the ordinary theta body matrix characterization, its scaling and coordinate cap, and attainment of a continuous objective on a compact feasible matrix set. The Lean file imports Mathlib.",
+        "domains": "The vertex type is finite with decidable equality for matrix indexing. The graph is simple, the weights are arbitrary componentwise nonnegative reals, and the trace interval retains fractional parameters.",
+        "evidence": {
+          "audit_sha256": "b8706c7cf255fd0e2fd94a2cab2d346c6fa502c1c5f1a11831933795962f3224",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c2c0c1e45576ecb49a2271582700f15c2fbb4eb475e51b0e3ae00606d390569"
+        },
+        "nonvacuity": "A normalized augmented matrix with a zero vertex block gives the zero feasible theta point. The identity scaled by the trace divided by the number of vertices is feasible on a nonempty graph. A graph with no vertices has the empty matrix witness.",
+        "preparer": "site-publication-2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
+        "reviewer": "site-review-lbe3yfCxNuQOB0AhkN_cY-VOoVZcNRoxT55qaVqnz0A",
+        "source_sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2",
+        "target_digest": "ce00d374bb9a377ea4a7c72a6fb912180ac6d68943924cb8d2bc3c0b725f12bf"
+      },
       "source": {
         "authors": [
           "Marcel K. Carli Silva",
@@ -37,7 +61,7 @@
         "revision": "2f13a56279a1e01d0160f05dcfe66f5e9008a21d",
         "sha256": "ef40e2e188c93149121cc80c6de6ac44e362d6ea81593cecd19a7ccddc2a69d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce00d374bb9a377ea4a7c72a6fb912180ac6d68943924cb8d2bc3c0b725f12bf"
     }
   }
